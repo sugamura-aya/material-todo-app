@@ -1,0 +1,287 @@
+/* フォーム入力結果表示（下３つ） */
+.todo__alert--success {
+    padding: 10px 30px;
+    /* borderカラーがあるとは見ても分からなかったが、設置されているらしい */
+    border-color: #badbcc;
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* HTMLでは成功パターンのみ記述（タグ作成）していたが、失敗の場合も用意 */
+.todo__alert--danger {
+    /* successの場合とpaddingの数値が異なるのは、見せ方としての設定 */
+    padding: 10px 0;
+    border-color: #f5c2c7;
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* 「実際のエラーメッセージで複数のエラーが出た時に、箇条書きでエラーを表示することがあるため、そのための準備でCSSが書かれている」とのこと */
+.todo__alert--danger ul {
+    /* 親の .todo__alert--danger と 余白をぶつけて二重にならないように調整している「リストの余白を消して見た目をすっきりさせる」ための設定 */
+    margin: 0;
+}
+
+
+/* contents全体 */
+.todo__content {
+    /* 中央揃え */
+    margin: 0 auto;
+    /*下記に変更*/
+    /*padding: 60px 15px;*/
+    padding: 30px 15px;
+    max-width: 1230px;
+}
+
+/*「新規作成」と「Todo検索」タイトル*/
+.section__title {
+    /* 中央揃え */
+    margin: 0 auto;
+    width: 70%; 
+}
+
+
+/* Todo入力フォーム＆カテゴリフォーム */
+.create-form,.search-form {
+    /* 子要素を横並びに */
+    display: flex;
+    /* 横並びにした子要素を、横方向均等置き */
+    justify-content: space-between;
+    /* 中央揃え */
+    margin: 0 auto;
+    /*下の外側余白を指定*/
+    margin-bottom: 15px;
+    /* 親要素の横幅に対して70％ */
+    width: 70%;
+    /* 要素の中身の文字を中央揃え */
+    text-align: center;
+}
+
+/* 入力フォーム行、検索フォーム行の横幅設定 */
+.create-form__item,.search-form__item {
+    /*子要素を横並びに*/
+    display: flex;
+    width: 70%;
+}
+
+/* 入力フォーム欄 */
+.create-form__item-input,.search-form__item-input {
+    /*右の外側の余白を指定*/
+    margin-right: 10px;
+    padding: 10px;
+    /* 親要素（.create-form__item）に対して横幅100％⇒（.create-form__item）の横幅は（create-form）に対して70％のため、（create-form）から（.create-form__item-input）の幅を見たとき、まだ20％分余裕がある⇒inputボタンの幅 
+    width: 100%;*/
+    width: 70%;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+
+/*フォーム入力列、Todo検索列のカテゴリ選択*/
+.create-form__item-select,
+.search-form__item-select {
+    padding: 10px;
+    width: 30%;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    /*selectboxのカスタマイズ。デフォを解除*/
+    appearance: none;  }
+
+
+
+/* 入力フォーム、検索フォーム「作成」ボタン */
+.create-form__button,
+.search-form__button {
+    width: 20%;
+}
+
+/* 入力フォーム、検索フォーム「作成」ボタンそのもの */
+.create-form__button-submit,
+.search-form__button-submit {
+    padding: 10px;
+    /* 幅、高さは横並びの入力フォーム欄と同じ */
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 3px;
+    background: #000;
+    color: #fff;
+    /* リンクやボタンのようなクリック可能な要素に対して、ユーザーに「クリックできる」ことを伝えるために、指差す手のカーソルを表示するために使用 */
+    cursor: pointer;
+}
+
+
+/* Todoリスト全体 */
+.todo-table {
+    /* 中央揃え */
+    margin: 30px auto;
+    width: 70%;
+    /* テキストの水平方向への配置を指定する */
+    text-align: left;
+}
+
+.todo-table__inner {
+    /* （テーブルは初期状態だと、中身のサイズで勝手に縮んだり広がったりすることがあるが）親の幅に対して、テーブルの幅を100%使いたいため */
+    width: 100%;
+}
+
+.todo-table__row {
+    /* 下側のボーダーを指定 */
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* Todoリストのヘッダー */
+.todo-table__header {
+    padding: 12px;
+    width: 20%;
+    /* テキストの水平方向への配置を指定する */
+    text-align: left;
+    font-weight: bold;
+}
+
+/*Todoリストのheaderに表示する「Todo」と「カテゴリ」*/
+.todo-table__header-span {
+    margin-right: 40%;  
+}
+
+/* 同じ種類（＝同じタグ名）の要素が、兄弟として複数あるとき、最初に出てくるやつだけを狙うための疑似class指定 */
+.todo-table__item:first-of-type {
+    padding: 12px;
+    width: 90%;
+}
+
+
+/* 更新について */
+.update-form {
+    /* 子要素を横向きに */
+    display: flex;
+    /* 横並びにした子要素を、横方向均等置き*/
+    justify-content: space-between;
+    /* 要素内のテキストを水平方向に中央揃えにする */
+    align-items: center;
+
+    /* 更新ボタンが下にズレてしまったためAIのアドバイスをもとに調整 */
+    height: 40px;
+
+}
+
+.update-form__item {
+    width: 40%;
+
+    /* テキストの行の高さを指定するために使用*/
+    line-height: 50%;
+}
+
+/* 更新フォームの入力欄（テキストボックス) */
+.update-form__item-input {
+    width: 100%;
+    outline: none;
+    border: none;
+
+    /* 更新ボタンが下にズレてしまったためAIのアドバイスをもとに調整 
+    height: 100%;*/
+    /* formと高さを合わせる */
+}
+
+/*カテゴリ表示欄*/
+.update-form__item-p {
+    text-align: left;
+    font-size: 13px;  
+}
+
+/* 更新ボタン */
+.update-form__button {
+    width: 50px;
+}
+
+/* 更新ボタンレイアウト*/
+.update-form__button-submit {
+    padding: 5px;
+    width: 100%;
+    border: none;
+    border-radius: 3px;
+    background: #0000ff;
+    color: #fff;
+    /* リンクやボタンのようなクリック可能な要素に対して、ユーザーに「クリックできる」ことを伝えるために、指差す手のカーソルを表示するために使用 */
+    cursor: pointer;
+}
+
+
+/* 削除ボタン */
+.delete-form__button {
+    width: 50px;
+}
+
+/* 削除ボタンレイアウト */
+.delete-form__button-submit {
+    padding: 5px;
+    width: 100%;
+    border: none;
+    border-radius: 3px;
+    background: #ff0000;
+    color: #fff;
+    /* リンクやボタンのようなクリック可能な要素に対して、ユーザーに「クリックできる」ことを伝えるために、指差す手のカーソルを表示するために使用 */
+    cursor: pointer;
+}
+
+/*Item一覧と追加フォーム*/
+
+.todo-table__item-item{
+    padding: 40px;
+   
+}
+
+.todo-table__item-headear{
+    width: 20%;
+    /* テキストの水平方向への配置を指定する */
+    text-align: left;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 12px;
+}
+
+.item-list__item {
+    /*実際に作成したitem（文）*/
+    width: 100%;
+    outline: none;
+    border: none;
+    font-size: 12px;
+}
+
+.item-list{
+    padding-left: 10px;
+    margin-left: 20px;
+}
+
+.item-create-form {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.item-creat-form__item{
+    width: 60%;
+}
+
+.item-create-form__botton{
+    
+    width: 30%;
+}
+
+.item-create-form__button-submit{
+    padding: 10px;
+    /* 幅、高さは横並びの入力フォーム欄と同じ */
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 3px;
+    background: #000;
+    color: #fff;
+    /* リンクやボタンのようなクリック可能な要素に対して、ユーザーに「クリックできる」ことを伝えるために、指差す手のカーソルを表示するために使用 */
+    cursor: pointer;
+}
+
+

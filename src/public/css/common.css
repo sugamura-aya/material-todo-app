@@ -1,0 +1,47 @@
+.header {
+    background-color: #000;
+}
+
+.header__inner {
+    /* 中央寄せ */
+    margin: 0 auto;
+    padding: 20px 15px;
+    max-width: 1230px;
+
+    display: flex;
+    /*縦方向に同じ高さの中央に揃え*/
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-utilities {
+    display: flex;
+    /*縦方向に同じ高さの中央に揃え*/
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__logo {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.header-nav__link {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/*header部分、「カテゴリ一覧」がTodoの下にズレてしまったため、AIの助言で以下追加*/
+.header-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.header-nav__item {
+    margin-left: 20px;
+}
